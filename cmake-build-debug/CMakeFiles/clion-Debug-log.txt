@@ -1,0 +1,44 @@
+"C:\Program Files\JetBrains\CLion 2023.3.2\bin\cmake\win\x64\bin\cmake.exe" -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_MAKE_PROGRAM=C:/Program Files/JetBrains/CLion 2023.3.2/bin/ninja/win/x64/ninja.exe" -G Ninja -S "C:\Users\cmart\OneDrive\Documents\4-School\Weber State University\Spring 2024 Semester\CS 2420\Unit 5\Challenge\05ca-quadratic-probing-cmartinweber" -B "C:\Users\cmart\OneDrive\Documents\4-School\Weber State University\Spring 2024 Semester\CS 2420\Unit 5\Challenge\05ca-quadratic-probing-cmartinweber\cmake-build-debug"
+-- The C compiler identification is GNU 13.1.0
+-- The CXX compiler identification is GNU 13.1.0
+-- Detecting C compiler ABI info
+CMake Warning in C:/Users/cmart/OneDrive/Documents/4-School/Weber State University/Spring 2024 Semester/CS 2420/Unit 5/Challenge/05ca-quadratic-probing-cmartinweber/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-q7t3b9/CMakeLists.txt:
+  The object file directory
+
+    C:/Users/cmart/OneDrive/Documents/4-School/Weber State University/Spring 2024 Semester/CS 2420/Unit 5/Challenge/05ca-quadratic-probing-cmartinweber/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-q7t3b9/CMakeFiles/cmTC_fcdbf.dir/./
+
+  has 236 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    CMakeCCompilerABI.c.obj
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/JetBrains/CLion 2023.3.2/bin/mingw/bin/gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+CMake Warning in C:/Users/cmart/OneDrive/Documents/4-School/Weber State University/Spring 2024 Semester/CS 2420/Unit 5/Challenge/05ca-quadratic-probing-cmartinweber/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-q2d801/CMakeLists.txt:
+  The object file directory
+
+    C:/Users/cmart/OneDrive/Documents/4-School/Weber State University/Spring 2024 Semester/CS 2420/Unit 5/Challenge/05ca-quadratic-probing-cmartinweber/cmake-build-debug/CMakeFiles/CMakeScratch/TryCompile-q2d801/CMakeFiles/cmTC_0fe61.dir/./
+
+  has 236 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    CMakeCXXCompilerABI.cpp.obj
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/JetBrains/CLion 2023.3.2/bin/mingw/bin/g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (4.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: C:/Users/cmart/OneDrive/Documents/4-School/Weber State University/Spring 2024 Semester/CS 2420/Unit 5/Challenge/05ca-quadratic-probing-cmartinweber/cmake-build-debug
