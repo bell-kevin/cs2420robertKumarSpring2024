@@ -1,9 +1,10 @@
 #include "Hashtable.h"
+#include <iostream>
 
 int Hashtable::hash(int v) const{
    return v % capacity();
 }
- 
+
 Hashtable::Hashtable()
 {
     current_size = 0;
@@ -20,7 +21,9 @@ Hashtable::Hashtable(int capacity)
     current_size = 0;
     max_capacity = capacity;
     load_factor = 0.65;
+
     table = new int[max_capacity];
+
     for(int i = 0; i < max_capacity; i++){
         table[i] = 0;
     }
@@ -31,22 +34,34 @@ Hashtable::Hashtable(int capacity, double threshold)
     current_size = 0;
     max_capacity = capacity;
     load_factor = threshold;
+
     table = new int[max_capacity];
+
     for(int i = 0; i < max_capacity; i++){
         table[i] = 0;
     }
 }
 
-Hashtable::Hashtable(const Hashtable& other) {
-    if (this != &other) {
+Hashtable::Hashtable(const Hashtable& other)
+{
+    if(this != &other) {
         current_size = other.current_size;
         max_capacity = other.max_capacity;
         load_factor = other.load_factor;
+
         table = new int[max_capacity];
+
         for (int i = 0; i < max_capacity; i++) {
-            table[i] = other.table[i];
+            table[i] = 0;
         }
-    } else {
+
+        for (int i = 0; i < max_capacity; i++) {
+            if(other.table[i] != 0 && other.table[i] != -1){
+                table[i] = other.table[i];
+            }
+        }
+    }
+    else{
         std::cout << "Copying from itself" << std::endl;
     }
 }
@@ -98,13 +113,18 @@ bool Hashtable::empty() const
 }
 
 void Hashtable::insert(int value) {
-    int index = hash(value);
+    int hash_index = hash(value);
+    int bucket_index = hash_index;
     int num_probes = 0;
 
-    while (table[index] != 0 && num_probes < max_capacity) {
-        index = probe(index, ++num_probes);
+    while (table[bucket_index] != 0 && num_probes < max_capacity) {
+        bucket_index = probe(hash_index, ++num_probes);
     }
-    table[index] = value;
+
+    if(table[bucket_index] == 0){
+        table[bucket_index] = value;
+    }
+
     ++current_size;
 
     double current_load = static_cast<double>(current_size) / max_capacity;
@@ -126,14 +146,15 @@ void Hashtable::remove(int value)
 
 bool Hashtable::contains(int value) const{
     int index = hash(value);
+    int bucket_index = index;
     int num_probes = 0;
 
 
-    while(table[index] != 0 && num_probes < max_capacity && table[index] != value){
-        index = probe(index, ++num_probes);
+    while(table[bucket_index] != 0 && num_probes < max_capacity && table[bucket_index] != value){
+        bucket_index = probe(index, ++num_probes);
     }
 
-    int table_value = table[index];
+    int table_value = table[bucket_index];
 
     return table_value == value;
 }
@@ -141,30 +162,21 @@ bool Hashtable::contains(int value) const{
 int Hashtable::indexOf(int value) const
 {
     int index = hash(value);
+    int bucket_index = index;
     int num_probes = 0;
 
-    while(table[index] != 0 && num_probes < max_capacity){
-        std::cout << "Index: " << index << std::endl;
-        std::cout << "Num Probes: " << num_probes << std::endl;
-        std::cout << "table[index]: " << table[index] << std::endl;
-        if(table[index] == value){
-             std::cout << "Index: " << index << std::endl;
-        std::cout << "Num Probes: " << num_probes << std::endl;
-        std::cout << "table[index]: " << table[index] << std::endl;
-            return index;
+    while(table[bucket_index] != 0 && num_probes < max_capacity){
+        if(table[bucket_index] == value){
+            return bucket_index;
         }
-         std::cout << "Index: " << index << std::endl;
-        std::cout << "Num Probes: " << num_probes << std::endl;
-        std::cout << "table[index]: " << table[index] << std::endl;
-        index = probe(index, ++num_probes);
-         std::cout << "Index: " << index << std::endl;
-        std::cout << "Num Probes: " << num_probes << std::endl;
-        std::cout << "table[index]: " << table[index] << std::endl;
+        bucket_index = probe(index, ++num_probes);
     }
+
+//    for(int i = 0; i < max_capacity; i++){
+//        std::cout << i << ": " << table[i] << std::endl;
+//    }
     return -1;
 }
-
-
 
 void Hashtable::clear()
 {
@@ -183,20 +195,16 @@ int Hashtable::probe(int hash, int i) const {
     int c1 = 0;
     int c2 = 1;
     int total = (hash + (c1 * i) + (c2 * (i * i))) % max_capacity;
-    // Debugging print statements
-    std::cout << "Hash: " << hash << std::endl;
-    std::cout << "i: " << i << std::endl;
-    std::cout << "Total (next index): " << total << std::endl;
     return total;
 }
 
 void Hashtable::resize(int new_capacity) {
 
     int* expanded_ht = new int[new_capacity]();
-
+    int old_capacity = max_capacity;
     max_capacity = new_capacity;
 
-    for (int i = 0; i < max_capacity; ++i) {
+    for (int i = 0; i < old_capacity; ++i) {
         int table_value = table[i];
         if (table_value != 0 && table_value != -1) {
             int temp_index = table[i] % new_capacity;
